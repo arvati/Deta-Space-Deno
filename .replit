@@ -1,0 +1,33 @@
+onBoot = "/usr/bin/env bash ${HOME}/${REPL_SLUG}/init.sh"
+compile = "/usr/bin/env bash ${HOME}/${REPL_SLUG}/init.sh"
+entrypoint = "main.ts"
+run = "space dev -p 3000 -H localhost"
+hidden = [".deno", ".space"]
+
+[nix]
+channel = "unstable"
+
+[env]
+PATH = "${PATH}:${HOME}/.detaspace/bin:${HOME}/.deno/bin"
+DENO_INSTALL = "${HOME}/.deno"
+DENO_DIR = "${HOME}/${REPL_SLUG}/.deno"
+DENO_NO_UPDATE_CHECK = "1"
+DENO_NO_PACKAGE_JSON = "1"
+DENO_NO_PROMPT = "1"
+
+[languages.deno]
+pattern = "**/*.{ts,js}"
+[languages.deno.languageServer]
+start = ["deno", "lsp"]
+[languages.deno.languageServer.initializationOptions]
+enable = true
+lint = true
+
+[deployment]
+build = "/usr/bin/env bash ${HOME}/${REPL_SLUG}/init.sh ; deno task build ; chmod +x main"
+run = "./main"
+deploymentTarget = "cloudrun"
+ignorePorts = false
+
+[agent]
+expertMode = true

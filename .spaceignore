@@ -1,0 +1,8 @@
+.deno
+.gitignore
+init.sh
+LICENSE
+README.md
+.replit
+replit.nix
+.cache

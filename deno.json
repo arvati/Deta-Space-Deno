@@ -1,0 +1,15 @@
+{
+  "imports": {
+    "std/": "https://deno.land/std@0.204.0/",
+    "/": "./",
+    "./": "./"
+  },
+  "tasks": {
+    "dev": "deno run --unstable --watch --lock-write --lock=deno.lock --allow-all main.ts",
+    "build": "deno compile --lock=deno.lock --output main --allow-all main.ts",
+    "push": "space push",
+    "login": "space login",
+    "new": "space new -n $REPL_SLUG",
+    "validate" : "space validate"
+  }
+}

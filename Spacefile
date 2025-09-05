@@ -1,0 +1,26 @@
+# Spacefile Docs: https://go.deta.dev/docs/spacefile/v0
+v: 0
+#icon: icon.png
+micros:
+  - name: deno-app
+    src: .
+    engine: custom
+    primary: true
+    public: false
+    commands:
+      - apt install -y unzip
+      - export DENO_DIR=/tmp/deno_dir
+      - curl -fsSL https://deno.land/x/install/install.sh | sh
+      - $HOME/.deno/bin/deno task build
+      - chmod +x main
+    include:
+      - main
+      - static
+    run: ./main
+    dev: deno task dev
+    presets:
+      api_keys: false
+      env:
+        - name: DENO_DIR
+          description: Deno configuration directory (do not change /tmp)
+          default: /tmp/deno_dir
